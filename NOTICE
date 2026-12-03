@@ -1,0 +1,26 @@
+Google Ads skills for Claude by Ryze AI
+Copyright (c) 2026 Ryze AI. Licensed under the MIT License (see LICENSE).
+
+Third-party credits
+-------------------
+
+This repository adapts two ideas from aaron-marketing-skills by aaron-he-zhu
+(https://github.com/aaron-he-zhu/aaron-marketing-skills), licensed under the
+Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+No text or code was copied; the ideas were rewritten in our own words and
+fitted to this repository's rules.
+
+- skills/search-terms-cleanup, check H (keyword candidates): the idea of
+  turning converting search terms into new keywords comes from the skill
+  "search-term-miner". Its n-gram analysis is not used.
+- skills/smart-bidding-check, check H (starting target): the idea of starting
+  a Target CPA at about 1.0 to 1.1 times the recent cost per conversion and
+  checking it against the median of recent weeks comes from the skill
+  "bid-strategy-planner". The 8-to-12-week window is our own choice.
+
+Each of those SKILL.md files names the source in its metadata.credits field.
+
+Logos in assets/logos and assets/tiles come from Simple Icons (CC0 1.0); see
+assets/logos/SIMPLE-ICONS-LICENSE-CC0.md. Google Ads, Claude, Cursor and Gemini
+are trademarks of their owners; their logos are used only to name the
+products these skills work with.

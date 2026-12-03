@@ -1,0 +1,5 @@
+Audit my Performance Max campaign "PMax - All Products". Exports attached for 27 Oct - 25 Nov 2026: campaigns.csv, campaigns-by-conversion-action.csv, search-terms.csv, pmax-asset-groups.csv, pmax-search-categories.csv, pmax-channels.csv and pmax-settings.md (a settings snapshot I typed from the campaign settings). We are stridelab.example, an online running and outdoor shoe shop, currency USD, with a product feed. A purchase is the only thing that pays. Our gross margin is about 45%; shipping and fulfilment cost about 6% of revenue, payment fees 2%, and returns and discounts take another 2%. Most purchases happen within 1 to 5 days of the click. We have a separate brand Search campaign ("Brand - Search"). We added the "Winter Test" asset group on 1 October. I don't have a product export.
+
+Tell me whether the campaign makes money, which asset group wastes money and should be paused, whether PMax is stealing our brand searches, and what to do first.
+
+All the files are attached; check everything they allow.

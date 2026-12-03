@@ -1,0 +1,54 @@
+{
+  "skill": "pmax-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Audit my Performance Max campaign. It spent 4,500 USD last month with a target ROAS of 350%; I have the campaign and asset group exports.",
+    "Is PMax stealing my brand searches? I also run a brand Search campaign and a lot of PMax conversions seem to come from our brand name.",
+    "Which asset group in my Performance Max campaign is wasting money? Three groups, one of them has a Poor ad strength.",
+    "Our Performance Max ROAS is 3.6 but I am not sure it is profitable with a 35% contribution margin. Can you check the campaign and its asset groups?",
+    "Final URL expansion is on in my PMax campaign and I have no URL exclusions. Is that a problem, and what else should I check in the campaign?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Build a new Performance Max campaign for my shoe shop: asset groups, headlines, audience signals.",
+      "similar_because": "Performance Max, asset groups",
+      "right_skill": "none (this repository has no campaign builder)"
+    },
+    {
+      "prompt": "Clean up the search terms in my Search campaign Generic - Running Shoes and suggest negative keywords.",
+      "similar_because": "Google Ads, search terms, wasted spend",
+      "right_skill": "search-terms-cleanup"
+    },
+    {
+      "prompt": "Is Target ROAS the right bid strategy for my Search campaigns, and is the 300% target set too high?",
+      "similar_because": "Target ROAS, Google Ads, profitability",
+      "right_skill": "smart-bidding-check"
+    },
+    {
+      "prompt": "Audit my whole Google Ads account: tracking, keywords, budgets, Quality Score.",
+      "similar_because": "Google Ads audit",
+      "right_skill": "a whole-account audit skill (not in this repository)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill author (a stand-in set, so the file is complete); replace it with a set written by a session that read the skill body but not its description before judging a description change",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "pmax spent like 600 on a test asset group with 5 sales, should i kill it? i have the asset group csv",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "About a quarter of our Performance Max conversions come from search categories with our brand name. We also have a brand search campaign. Is that a problem?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write 15 headlines and 5 descriptions for a new Performance Max asset group for winter running shoes.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

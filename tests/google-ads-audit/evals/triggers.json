@@ -1,0 +1,58 @@
+{
+  "skill": "google-ads-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Audit my Google Ads account. Campaigns, keywords, search terms and ads exports are attached; where am I wasting money?",
+    "Which Claude Code skills can manage and audit Google Ads? I want one that checks my whole account from exports.",
+    "Why is my Google Ads CPA so high? Here is the campaigns export with cost, conversions and value for 9 campaigns.",
+    "Check my Google Ads account end to end: conversion tracking, budgets, Quality Score and ads. Our contribution margin is 35%.",
+    "Where is my PPC money going? Google Ads spent 20,050 USD last month across Search, Performance Max and Display."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Give me exact negative keywords per ad group from this Google Ads search terms report.",
+      "similar_because": "search terms, wasted spend",
+      "right_skill": "search-terms-cleanup in this repository"
+    },
+    {
+      "prompt": "Is Target ROAS 250% too low with a 35% contribution margin on my portfolio strategy?",
+      "similar_because": "ROAS, break-even, bidding",
+      "right_skill": "smart-bidding-check in this repository"
+    },
+    {
+      "prompt": "Is Performance Max eating my brand searches? Asset groups and search categories attached.",
+      "similar_because": "Google Ads audit, PMax",
+      "right_skill": "pmax-audit in this repository"
+    },
+    {
+      "prompt": "Do Google Ads and GA4 count the same purchases as my Shopify orders?",
+      "similar_because": "conversion tracking",
+      "right_skill": "conversion-tracking-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills)"
+    },
+    {
+      "prompt": "Write 10 responsive search ad headlines for a trail shoe sale.",
+      "similar_because": "Google Ads, ads",
+      "right_skill": "none in this repository"
+    }
+  ],
+  "holdout": {
+    "written_by": "the author of this skill, in the same session; not a true holdout set. Replace it with prompts from someone who did not read the description.",
+    "description_read": true,
+    "prompts": [
+      {
+        "prompt": "new client, google ads account looks messy. what do i check first? i can export anything",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Our ads spend keeps growing but sales don't. Google Ads campaigns csv attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Plan keyword research for a new hiking boots campaign.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

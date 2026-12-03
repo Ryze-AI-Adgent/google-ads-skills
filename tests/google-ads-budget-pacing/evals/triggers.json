@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Are our Google Ads campaigns spending too fast against this month's target?",
+    "Use this daily campaign spend export to work out our remaining February pace."
+  ],
+  "should_not_trigger": [
+    "Which Google Ads campaigns are losing money after costs?",
+    "Which bid target should I use for Maximize Conversions?"
+  ],
+  "holdout": {
+    "status": "Independent holdout pending",
+    "prompts": ["How much per day do we need to spend for the rest of the month based on our closed campaign days?"]
+  }
+}

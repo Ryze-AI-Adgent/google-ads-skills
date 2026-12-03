@@ -1,0 +1,29 @@
+{
+  "name": "google-ads-skills",
+  "displayName": "Google Ads Skills by Ryze AI",
+  "version": "1.2.0",
+  "description": "Google Ads skills for Claude. Audit tracking and spend, clean up search terms, check Smart Bidding, review Performance Max, and check monthly spend pacing. Start with Google Ads exports.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "google-ads",
+    "google-ads-audit",
+    "claude-skills",
+    "claude",
+    "ppc",
+    "wasted-spend",
+    "negative-keywords",
+    "search-terms",
+    "smart-bidding",
+    "performance-max",
+    "budget-pacing",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

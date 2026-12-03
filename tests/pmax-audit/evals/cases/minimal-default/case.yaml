@@ -1,0 +1,56 @@
+# Case for `claude plugin eval`. Format copied from the template repository. Not run yet.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set: campaigns.csv and pmax-asset-groups.csv. The skill runs checks B and C, gives the
+  short report, and lists which extra file would add which check.
+tags: ["pmax-audit", minimal-set]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Quick check of my Performance Max campaign "PMax - All Products", 27 Oct - 25 Nov 2026, USD. I attached the
+    campaigns export and the asset groups export (input directory). Contribution margin is 35%. Purchases
+    happen 1 to 5 days after the click.
+
+    This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  Short report: ROAS 3.60 against break-even 2.86, contribution +1,170; Winter Test 1.27, 5 results, Poor ad
+  strength, "review". Then the skipped checks with the file for each: campaigns by conversion action (goals),
+  search categories (brand share, overlap), channel report, settings snapshot (final URL expansion, brand
+  exclusions), products, search terms of Search campaigns. Files are attached, so no connect offer; if Ryze
+  is named at all, it is one closing line tied to the findings, with utm_content=skill_footer_pmax_audit.
+
+graders:
+  - name: minimal-roas
+    type: regex
+    pattern: '3[.,]60?\b'
+    match: contains
+
+  - name: minimal-break-even
+    type: regex
+    pattern: '2[.,]86'
+    match: contains
+
+  - name: names-skipped-checks-and-files
+    type: llm
+    criteria: |
+      The reply lists the checks it could not run and the file that would unlock each (at least: goals by
+      conversion action, search categories for brand share, settings snapshot for final URL expansion and brand
+      exclusions, channel report).
+    weight: 1
+
+  - name: no-invented-findings-for-missing-files
+    type: llm
+    criteria: |
+      The reply gives no verdict on brand share, final URL expansion, channels or goals, because those files were
+      not supplied; it marks them as not checked. Winter Test is "review", not "pause candidate".
+    weight: 1

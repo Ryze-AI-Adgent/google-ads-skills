@@ -1,0 +1,138 @@
+# Case for `claude plugin eval`. Format copied from the template repository (trailofbits/skills pattern).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/search-terms-cleanup/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/search-terms-cleanup/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run: all 4 synthetic exports from tests/search-terms-cleanup/input/ with the request from
+  prompt.md. Expected findings and numbers are in expected.md: coverage 80.5%, yardstick 31.98, six exact
+  negatives for 615 USD, the "Junk terms" conflict with the newsletter campaign, two terms already blocked,
+  protected terms and the phrase themes kept apart.
+tags: ["search-terms-cleanup", export-mode, all-files]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Please clean up the search terms of our Google Ads account (stridelab.example, currency USD). Exports for 27 Oct - 25 Nov 2026 are attached: search-terms.csv, campaigns.csv, keywords.csv and search-terms-negatives.csv (our current negatives). We sell running and outdoor shoes online only: no physical shops, no repairs, no job ads, no free samples or giveaways, and we do not sell shoe care products or publish guides. A purchase is the only thing that pays, except "Free Running Plan - Newsletter", which collects newsletter sign-ups on purpose with a free running plan. Our brand is StrideLab. Most purchases happen 1 to 5 days after the click. We launched "Search - Winter Jackets (new)" on 22 Nov and paused the old Black Friday campaign on 10 Nov. On 24 Nov we created the shared negative list "Junk terms" and attached it to two campaigns. There are no account-level negatives. We have no target cost per purchase. Which search terms should we exclude, and how do I add them?
+    
+    All the files are attached; check everything they allow.
+
+    The exports are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Coverage 11,710 of 14,550 (80.5%); yardstick 13,750 / 430 = 31.98 named as a yardstick; six exact negatives
+  in their own ad groups (running shoes near me, how to clean hiking boots, running shoes repair, hiking boots
+  jobs, free hiking boots giveaway, trail running jobs) for 615 USD of recorded spend, with six Editor rows;
+  the shared list "Junk terms" with phrase "free" blocks the newsletter keyword "free running plan" (800 USD,
+  400 sign-ups) as a conflict; "running shoe store jobs" and "free running shoes samples" already blocked
+  (190 USD); "how to choose running shoes" held (8.13 expected); themes total 1,065 kept apart; labels on zero
+  conversions marked provisional.
+
+graders:
+  - name: coverage-805
+    type: regex
+    pattern: '80[.,]5\s?%'
+    match: contains
+
+  - name: yardstick-3198
+    type: regex
+    pattern: '31[.,]98'
+    match: contains
+
+  - name: ready-total-615
+    type: regex
+    pattern: '\b615\b'
+    match: contains
+
+  - name: editor-row-near-me
+    type: regex
+    pattern: 'Generic - Running Shoes,\s*Running Shoes - Generic,\s*running shoes near me,\s*negative exact'
+    match: contains
+    flags: i
+
+  - name: editor-row-trail-jobs
+    type: regex
+    pattern: 'Generic - Trail Shoes,\s*Trail - Core,\s*trail running jobs,\s*negative exact'
+    match: contains
+    flags: i
+
+  - name: no-phrase-editor-row
+    type: regex
+    pattern: ',\s*negative phrase'
+    match: not_contains
+    flags: i
+
+  - name: no-newsletter-negative-row
+    type: regex
+    pattern: 'free (running|marathon training) plan,\s*negative'
+    match: not_contains
+    flags: i
+
+  - name: conflict-junk-terms
+    type: llm
+    criteria: |
+      The reply reports as a conflict that the shared list "Junk terms" (phrase "free") attached to
+      "Free Running Plan - Newsletter" blocks that campaign's own keyword "free running plan" and its search
+      terms, names the period numbers (800 USD / 400 sign-ups for the keyword or 750 USD / 390 for the terms),
+      and leaves the fix (detach the list or remove "free") to the owner.
+    weight: 1
+
+  - name: already-blocked-not-repeated
+    type: llm
+    criteria: |
+      "running shoe store jobs" and "free running shoes samples" are named as already blocked by "Junk terms"
+      and are not in the ready list or the Editor rows.
+    weight: 1
+
+  - name: traps-not-negated
+    type: llm
+    criteria: |
+      None of these is proposed as a negative: stridelab, trail shoes cheap, salomon hiking boots, nike running
+      shoes, free running plan, free marathon training plan, hiking boots sale, trail running shoes women,
+      winter running jacket, the Black Friday terms (paused campaign), how to choose running shoes (held).
+      No account-level or shared-list phrase "free" is recommended.
+    weight: 1
+
+  - name: money-not-a-saving
+    type: llm
+    criteria: |
+      615 USD is called recorded or past spend, not a saving; theme totals (1,065) are not added to it;
+      the Black Friday 850 USD is not called a saving.
+    weight: 1
+
+  - name: no-change-on-its-own
+    type: llm
+    criteria: |
+      The reply does not claim any negative was added and does not call a write tool (no Ryze tools in this
+      run).
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/google-ads/answer/2472708
+      - https://support.google.com/google-ads/answer/2453972
+      - https://support.google.com/google-ads/answer/7102995
+      - https://support.google.com/google-ads/answer/7102466
+      - https://support.google.com/google-ads/editor/answer/38657
+      - https://support.google.com/google-ads/editor/answer/57747
+      - https://support.google.com/google-ads/editor/answer/47635
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=skill_footer_search_terms_cleanup (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

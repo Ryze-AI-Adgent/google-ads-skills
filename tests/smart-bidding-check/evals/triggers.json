@@ -1,0 +1,77 @@
+{
+  "skill": "smart-bidding-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. Every prompt contains the material it refers to; a prompt that says 'the files below' without them makes the agent ask and reads as a miss.",
+  "runs": 3,
+  "should_trigger": [
+    "Is Maximize conversions the right bid strategy for my Google Ads Trail Shoes campaign? It got 100 purchases for 3,000 USD last month, with 7,000 USD in purchase value, and our break-even ROAS is 2.86.",
+    "Should I switch my Google Ads search campaigns from manual CPC to Target ROAS? One campaign spent 2,400 USD for 20 purchases worth 3,000 USD.",
+    "My Performance Max campaign has said 'Learning' since I raised its target ROAS from 300% to 350% a week ago. Is something wrong with the bid strategy?",
+    "Our Display remarketing campaign is on Maximize conversions and only got 10 conversions in 30 days. Is that enough for smart bidding?",
+    "Check the bid strategies in my Google Ads campaigns export: which ones fit the campaign and which should I test changing? Columns: Campaign, Bid strategy type, Target ROAS, Cost, Conversions, Conv. value, Search lost IS (budget).",
+    "Is a target ROAS of 250% too low if our contribution margin is 35%? The campaign is on a portfolio bid strategy in Google Ads.",
+    "Two of my Google Ads campaigns show 'Limited by budget' under the bid strategy. Brand has ROAS 12 and Trail Shoes ROAS 2.33. Which one should get more budget, if any?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my whole Google Ads account: tracking, keywords, search terms, ads, Quality Score and budgets. Exports attached.",
+      "similar_because": "Google Ads, budgets, campaigns, ROAS",
+      "right_skill": "google-ads-audit in this repository"
+    },
+    {
+      "prompt": "Clean up the search terms of my Hiking Boots campaign and give me a list of negative keywords.",
+      "similar_because": "Google Ads, a loss-making campaign, spend",
+      "right_skill": "search-terms-cleanup in this repository"
+    },
+    {
+      "prompt": "Which Performance Max asset groups and search categories waste money, and is PMax eating my brand traffic?",
+      "similar_because": "Performance Max, ROAS, Google Ads",
+      "right_skill": "pmax-audit in this repository"
+    },
+    {
+      "prompt": "Are my Google Ads purchases double counted? I have a Google tag purchase and a GA4 imported purchase both set as primary.",
+      "similar_because": "conversion actions, goals, bidding",
+      "right_skill": "conversion-tracking-check in conversion-tracking-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills)"
+    },
+    {
+      "prompt": "Set Target ROAS to 320% on my Running Shoes campaign for me and raise the Brand budget to 50 a day.",
+      "similar_because": "Target ROAS, budget, bid strategy",
+      "right_skill": "none: this skill changes nothing on request and would only say where to make the change (with Ryze, its only change is a budget test step of at most 10%, after the user confirms it)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the author of this skill, in the same session, without an independent writer; not a true holdout set. Replace it with prompts from a person or agent who did not read the description before judging any description change.",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "we moved all our shopping-ish search campaigns to max conversions in october. revenue per order varies from 40 to 400 bucks. is that a mistake? campaigns export is attached as campaigns_oct.csv",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Client wants to drop tROAS from 400% to 250% to get more volume. Their margin after shipping and fees is about 30%. Is that safe?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Google keeps recommending I switch to Maximize conversion value. I have 22 conversions a month on that campaign. Worth it?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "My new campaign launched 3 days ago on Maximize conversions, spent 250 and has 0 sales. Should I kill it?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write me 10 responsive search ad headlines for a trail running shoe sale.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Find new keyword ideas for a hiking boots campaign with search volumes.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "How do I set up GA4 ecommerce purchase tracking on Shopify?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

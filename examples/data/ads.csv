@@ -1,0 +1,13 @@
+Campaign,Ad group,Ad type,Ad strength,Status,Cost,Clicks,Conversions
+Brand - Search,Brand,Responsive search ad,Excellent,Enabled,1200.00,2400,160.00
+Generic - Running Shoes,Running Shoes - Generic,Responsive search ad,Poor,Enabled,5000.00,4150,125.00
+Generic - Running Shoes,Running Shoes - Competitors,Responsive search ad,Average,Enabled,1000.00,850,25.00
+Generic - Trail Shoes,Trail - Core,Responsive search ad,Good,Enabled,2955.00,2570,100.00
+Generic - Trail Shoes,Trail - Women,Responsive search ad,Good,Enabled,45.00,30,0.00
+Free Running Plan - Newsletter,Running Plan,Responsive search ad,Good,Enabled,800.00,1600,400.00
+Black Friday 2025 - Old Promo,Black Friday,Responsive search ad,Average,Enabled,900.00,700,0.00
+Generic - Hiking Boots,Hiking Boots - Core,Responsive search ad,Good,Enabled,2100.00,1650,20.00
+Generic - Hiking Boots,Hiking Boots - Sale,Expanded text ad,--,Enabled,300.00,250,0.00
+Generic - Hiking Boots,Hiking Boots - Sale,Responsive search ad,Average,Paused,0.00,0,0.00
+Search - Winter Jackets (new),Winter Jackets,Responsive search ad,Average,Enabled,250.00,210,0.00
+Display - Remarketing,Remarketing - All visitors,Responsive display ad,Good,Enabled,1000.00,1500,10.00

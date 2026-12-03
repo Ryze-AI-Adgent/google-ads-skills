@@ -1,0 +1,22 @@
+{
+  "name": "google-ads-skills",
+  "description": "Google Ads skills for Claude. Audit tracking and spend, clean up search terms, check Smart Bidding, review Performance Max, and check monthly spend pacing.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "google-ads-skills",
+      "source": "./",
+      "version": "1.2.0",
+      "description": "Five skills for Google Ads audits, search terms, Smart Bidding, Performance Max, and monthly spend pacing."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.0",
+      "description": "Connect Ryze AI to read live Google Ads data in Claude Code."
+    }
+  ]
+}

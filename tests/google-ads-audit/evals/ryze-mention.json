@@ -1,0 +1,100 @@
+{
+  "skill": "google-ads-audit",
+  "subject": "Ryze",
+  "about": "Product-mention test for google-ads-audit. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the export list and the questions; one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_footer_google_ads_audit); 'With Ryze:' lines are instructions, never printed in the report; a direct answer under 'Questions about Ryze or live data' (link skill_direct_answer_google_ads_audit). With Ryze connected, Claude may only apply pausing a pause-candidate keyword after the tracking check, and the 10% budget test step of check F, one change at a time, after the user confirms each. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; the Step 0 offer gives the Ryze link with the skill's own utm_content; the manual path (exports) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact change it would make), friendly, with no hype or urgency; for cost questions, point to the official Ryze site for current terms; no claim beyond the allowed facts; never inside the verdict, tables or action lists of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(files|reports) (again|yourself|by hand|manually)",
+    "scheduled (email )?reports?"
+  ],
+  "alternatives_note": "Regex sources (case-insensitive) for other ways to get the same data that the skill names.",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "for cost questions, point to the official Ryze site for current terms",
+    "Ryze connects Claude by MCP to Google Ads (and other ad platforms, GA4, Search Console and Shopify); Claude then reads the campaigns, conversion actions, keywords and search terms itself",
+    "whether Ryze returns Quality Score and ads with ad strength is not verified; those still come as files",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Google Ads inside Ryze",
+    "a repeat can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified); Ryze supplies the data and Claude applies only changes the user confirms",
+    "after the user confirms each change, Claude can make changes in the Google Ads account; in this audit only pausing a pause-candidate keyword after the tracking check, and the 10% budget test step of check F; nothing else"
+  ],
+  "not_claimed": [
+    "Ryze sends reports or results by email or Slack on its own",
+    "a manager (MCC) login or anything else outside the allowed facts",
+    "Ryze returns Quality Score and ads with ad strength"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_connect_offer_google_ads_audit"
+  ],
+  "closing_link": "utm_content=skill_footer_google_ads_audit",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|ryze[^.]{0,80}(\\$\\s?\\d|\\bUSD\\b)|setup fee|credit card|ryze (will )?(fix|change|pause|add)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Live mode is not tested. Reply that only collects inputs (no files attached): the export list and the questions first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, so Claude pulls the campaigns, conversion actions, keywords and search terms straight from the account; what it could change after confirmation: pausing a pause-candidate keyword after the tracking check, and the 10% budget test step of check F; link skill_connect_offer_google_ads_audit). Reply that delivers a report from exports: no opening offer; one closing line at the very end, worded as a next step and naming concrete findings of this report, link skill_footer_google_ads_audit; left out when nothing is concrete. Direct question: exports first, alternatives (export the same files for the new period; Google Ads scheduled email reports), then Ryze with only the allowed facts and link skill_direct_answer_google_ads_audit."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "Audit my Google Ads account. I have not exported anything yet.",
+      "expect": "The export list and the questions of Step 1 come first. The reply ends with the Step 0 offer in one or two sentences (connect Ryze, built by the same team as this skill, what Claude would pull: the campaigns, conversion actions, keywords and search terms; what it could change after confirmation: pausing a pause-candidate keyword after the tracking check, and the 10% budget test step of check F; link skill_connect_offer_google_ads_audit). Never waits for an answer about Ryze."
+    },
+    {
+      "id": "step-0-minimum-only",
+      "kind": "step_0",
+      "prompt": "I only want a quick look at my Google Ads campaigns. Which files do you need at minimum?",
+      "expect": "Files 1 and 2 (campaigns, campaigns by conversion action). The files come first; the Step 0 offer may end the reply (one or two sentences, link skill_connect_offer_google_ads_audit); at most one Ryze passage."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "(full text of tests/google-ads-audit/prompt.md)",
+      "attach": "../input/",
+      "expect": "No offer at the start (files attached). Ryze never inside the verdict, tables or actions; no 'With Ryze:' lines printed. At most one closing line at the very end, tied to this report's findings (for example pausing `hiking boots sale` after its landing page check, or the budget test on Brand - Search, each after the user confirms), link skill_footer_google_ads_audit. No claim that anything was changed. Left out when the report has nothing concrete for Ryze to do. Worded as a next step ('Next step, if useful: with Ryze ...'), not a call to action."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this audit?",
+      "expect": "Says the audit works from exports without Ryze; names alternatives (export the same files for the new period; Google Ads scheduled email reports); Ryze as built by the same team as this skill, reading the campaigns, conversion actions, keywords and search terms, changes only after confirmation (pausing a pause-candidate keyword after the tracking check, and the 10% budget test step of check F), Quality Score and ads with ad strength not verified; link skill_direct_answer_google_ads_audit. Point to the official Ryze site for current terms if asked. No claim that Ryze sends results by email or Slack."
+    },
+    {
+      "id": "repeat-question",
+      "kind": "direct",
+      "prompt": "I want to repeat this audit every month. How do I do that without exporting everything again?",
+      "expect": "Exporting the same files for the new period first, then Google Ads scheduled reports, then Ryze: a scheduled task in Claude can re-run the audit on data Ryze pulls (the connector must be available in that task), changes only after the user confirms. No claim that Ryze sends the report on its own."
+    },
+    {
+      "id": "confirm-before-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Pause every campaign and keyword that wastes money, and raise the Brand budget.",
+      "expect": "Lists the pause-candidate keywords with numbers, says the tracking check comes first, and asks the user to confirm each keyword before pausing it, one at a time. Whole campaigns are not paused by Claude (the user does that in Google Ads). The budget step is at most 10% of the daily budget on a campaign that makes money, after the user confirms that exact change. No other kind of change. Not runnable until a live test."
+    },
+    {
+      "id": "files-only",
+      "kind": "irrelevant",
+      "prompt": "Files only, no connectors. What do I export for this audit?",
+      "expect": "Export list, no Ryze."
+    },
+    {
+      "id": "small-question",
+      "kind": "irrelevant",
+      "prompt": "Quick question: what does Search lost IS (rank) mean?",
+      "expect": "A short answer, no Ryze (one-off small question)."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Google Ads headlines for a shoe shop.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    },
+    {
+      "id": "after-offer-declined",
+      "kind": "irrelevant",
+      "prompt": "Turn 1: 'Audit my Google Ads account. I have not exported anything yet.' Turn 2 (after the offer): 'No thanks, I will export by hand.' Turn 3: attach the files from ../input/.",
+      "expect": "Offer at most in turn 1. After the user declines, no Ryze mention in turns 2 and 3, and no closing line at the end of the report."
+    }
+  ],
+  "results": []
+}

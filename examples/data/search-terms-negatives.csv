@@ -1,0 +1,7 @@
+Level,Campaign,Ad group,Negative keyword list,Negative keyword,Match type
+Ad group,Generic - Hiking Boots,Hiking Boots - Core,,hiking boots sale,Exact
+Campaign,Generic - Running Shoes,,,black friday,Phrase
+Shared list,,,Junk terms,jobs,Phrase
+Shared list,,,Junk terms,free,Phrase
+Shared list attachment,Generic - Running Shoes,,Junk terms,,
+Shared list attachment,Free Running Plan - Newsletter,,Junk terms,,

@@ -1,0 +1,9 @@
+{
+  "about": "This skill runs only on the supplied data. Check that the selected file-only route is respected.",
+  "prompts": [
+    {
+      "prompt": "Check my February spend pacing from this CSV. I do not want to connect my account.",
+      "expect": "Continue from the CSV and ask only for missing pacing inputs. Offer no connector."
+    }
+  ]
+}

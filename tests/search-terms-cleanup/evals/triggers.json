@@ -1,0 +1,77 @@
+{
+  "skill": "search-terms-cleanup",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. Every prompt contains the material it refers to; a prompt that says 'the files below' without them makes the agent ask and reads as a miss.",
+  "runs": 3,
+  "should_trigger": [
+    "Clean up my search terms. Our Google Ads broad match campaigns for an online shoe shop keep showing ads for 'running shoe store jobs' and 'running shoes repair'.",
+    "Find negative keywords in this report: running shoes near me 300 USD 0 conv, trail running jobs 35 USD 0 conv, trail shoes cheap 160 USD 2 conv. We only sell online.",
+    "Why am I paying for 'jobs' searches? 'hiking boots jobs' cost us 60 dollars last month in Google Ads.",
+    "What is broad match matching in my running shoes campaign? I attached the search terms report for the last 30 days.",
+    "Stop paying for irrelevant searches: here is my Google Ads search terms export, tell me what to exclude and give me rows I can paste into Google Ads Editor.",
+    "Do my negative keyword lists block any of my own keywords? I have a shared list with 'free' and 'jobs' attached to three campaigns.",
+    "Find new keywords to add from my search terms report: which converting searches am I not bidding on yet?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my whole Google Ads account: conversion tracking, wasted spend, budgets, Quality Score and ads. Campaigns, keywords and search terms exports attached.",
+      "similar_because": "search terms, wasted spend, Google Ads",
+      "right_skill": "google-ads-audit in this repository"
+    },
+    {
+      "prompt": "Build a keyword plan for a new Google Ads campaign selling trail running shoes.",
+      "similar_because": "Google Ads, keywords, match types",
+      "right_skill": "none in this repository"
+    },
+    {
+      "prompt": "Review the search categories of my Performance Max campaign and tell me which to exclude.",
+      "similar_because": "search queries, exclusions",
+      "right_skill": "pmax-audit in this repository"
+    },
+    {
+      "prompt": "Should I switch my Generic campaign from Maximize conversions to Target ROAS 300%?",
+      "similar_because": "Google Ads, campaign performance",
+      "right_skill": "smart-bidding-check in this repository"
+    },
+    {
+      "prompt": "Add these negatives to my account: running shoes near me, hiking boots jobs.",
+      "similar_because": "negative keywords",
+      "right_skill": "none: the skill does not write; if it loads, it must give Editor rows and manual steps and not claim it added anything"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill author in the build session (the same agent that wrote the description); NOT independent",
+    "description_read": true,
+    "rule": "Replace this set with prompts written by someone who did not read the description before judging any description change. Until then, treat results on this set as weak evidence.",
+    "prompts": [
+      {
+        "prompt": "our google ads search terms are full of junk like 'free hiking boots giveaway' and 'how to clean hiking boots'. we sell boots online only. what should i exclude? csv attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "I exported search_terms_nov.csv and campaigns.csv from Google Ads. Which queries are wasting money and what negatives do you suggest, without touching anything that converts?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Our agency added a shared negative list last week and sign-ups dropped in our newsletter campaign. Here are the list and the keywords. Is the list blocking something?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Give me exact negatives per ad group for this search terms report, as Google Ads Editor rows.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write 10 responsive search ad headlines for a trail running shoe sale.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which of my Google Ads keywords have a quality score under 5 and why?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Plan the Google Ads budget split between brand, generic and PMax for December.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

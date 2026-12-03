@@ -1,0 +1,10 @@
+Campaign,Campaign type,Status,Bid strategy type,Target ROAS,Budget,Cost,Clicks,Impr.,Conversions,Conv. value,Search impr. share,Search lost IS (budget),Search lost IS (rank)
+Brand - Search,Search,Enabled,Maximize conversions,--,42.00,1200.00,2400,9000,160.00,14400.00,84.00%,15.00%,1.00%
+Generic - Running Shoes,Search,Enabled,Target ROAS,300%,220.00,6000.00,5000,120000,150.00,18000.00,35.00%,5.00%,60.00%
+PMax - All Products,Performance Max,Enabled,Target ROAS,350%,160.00,4500.00,6200,410000,120.00,16200.00,--,--,--
+Generic - Trail Shoes,Search,Enabled,Maximize conversions,--,100.00,3000.00,2600,52000,100.00,7000.00,58.00%,30.00%,12.00%
+Free Running Plan - Newsletter,Search,Enabled,Maximize conversions,--,30.00,800.00,1600,30000,400.00,0.00,62.00%,4.00%,34.00%
+Black Friday 2025 - Old Promo,Search,Paused,Manual CPC,--,60.00,900.00,700,15000,0.00,0.00,41.00%,< 10%,59.00%
+Generic - Hiking Boots,Search,Enabled,Manual CPC,--,90.00,2400.00,1900,40000,20.00,3000.00,47.00%,3.00%,50.00%
+Display - Remarketing,Display,Enabled,Maximize conversions,--,40.00,1000.00,1500,300000,10.00,1100.00,--,--,--
+Search - Winter Jackets (new),Search,Enabled,Maximize conversions,--,70.00,250.00,210,4000,0.00,0.00,52.00%,8.00%,40.00%

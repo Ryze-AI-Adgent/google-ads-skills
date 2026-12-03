@@ -1,0 +1,10 @@
+Campaign,Bid strategy,Bid strategy type,Status,Target,Last target change date,Conversions (30 days),Conv. value
+Brand - Search,Maximize conversions,Maximize conversions,Limited by budget,--,--,160.00,14400.00
+Generic - Running Shoes,Shoes tROAS (portfolio),Target ROAS,Eligible,300%,2026-11-03,150.00,18000.00
+PMax - All Products,Target ROAS,Target ROAS,Learning,350%,2026-11-19,120.00,16200.00
+Generic - Trail Shoes,Maximize conversions,Maximize conversions,Limited by budget,--,--,100.00,7000.00
+Free Running Plan - Newsletter,Maximize conversions,Maximize conversions,Eligible,--,--,400.00,0.00
+Black Friday 2025 - Old Promo,Manual CPC,Manual CPC,--,--,--,0.00,0.00
+Generic - Hiking Boots,Manual CPC,Manual CPC,--,--,--,20.00,3000.00
+Display - Remarketing,Maximize conversions,Maximize conversions,Eligible,--,--,10.00,1100.00
+Search - Winter Jackets (new),Maximize conversions,Maximize conversions,Learning,--,--,0.00,0.00

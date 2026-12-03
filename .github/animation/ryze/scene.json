@@ -1,0 +1,49 @@
+{
+  "id": "L05",
+  "title": "Google Ads account audit",
+  "prompt": "Audit my Google Ads account.",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Export Campaigns",
+    "Export Campaigns by conversion action",
+    "Upload both CSVs and ask Claude to audit"
+  ],
+  "right_steps": [
+    "Connect Google Ads in Ryze once",
+    "Ask Claude to audit"
+  ],
+  "left_note": "Two CSVs from Google Ads.",
+  "right_note": "Illustrative after setup. Same synthetic data shown.",
+  "right_kind": "documented",
+  "result_title": "Three campaigns below break-even",
+  "rows": [
+    [
+      "Hiking Boots",
+      "−$1,350"
+    ],
+    [
+      "Display Remarketing",
+      "−$615"
+    ],
+    [
+      "Trail Shoes",
+      "−$550"
+    ]
+  ],
+  "evidence": "tests/google-ads-audit/expected.md; README.md",
+  "icon": "googleads.png",
+  "left_action": "files",
+  "files": [
+    "campaigns.csv",
+    "campaigns-by-conversion-action.csv"
+  ],
+  "left_origin": "Google Ads exports",
+  "left_target": "Attach campaign reports",
+  "left_button": "Run the account audit",
+  "right_actor": "Ryze AI · Google Ads",
+  "right_state": "Connected in example",
+  "right_button": "Run account audit",
+  "right_progress": "Requesting both campaign reports",
+  "right_done": "Three campaigns below break-even"
+}

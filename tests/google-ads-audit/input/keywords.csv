@@ -1,0 +1,14 @@
+Keyword,Match type,Campaign,Ad group,Status,Quality Score,Cost,Clicks,Conversions,Conv. value
+stridelab,Exact match,Brand - Search,Brand,Enabled,10,1200.00,2400,160.00,14400.00
+running shoes,Broad match,Generic - Running Shoes,Running Shoes - Generic,Enabled,3,3500.00,2900,80.00,9600.00
+best running shoes,Phrase match,Generic - Running Shoes,Running Shoes - Generic,Enabled,5,1500.00,1250,45.00,5400.00
+nike running shoes,Exact match,Generic - Running Shoes,Running Shoes - Competitors,Enabled,4,1000.00,850,25.00,3000.00
+trail running shoes,Phrase match,Generic - Trail Shoes,Trail - Core,Enabled,7,2200.00,1900,85.00,5950.00
+trail shoes,Broad match,Generic - Trail Shoes,Trail - Core,Enabled,6,755.00,670,15.00,1050.00
+trail running shoes women,Exact match,Generic - Trail Shoes,Trail - Women,Enabled,6,45.00,30,0.00,0.00
+free running plan,Phrase match,Free Running Plan - Newsletter,Running Plan,Enabled,8,800.00,1600,400.00,0.00
+black friday running shoes,Phrase match,Black Friday 2025 - Old Promo,Black Friday,Enabled,4,900.00,700,0.00,0.00
+hiking boots,Broad match,Generic - Hiking Boots,Hiking Boots - Core,Enabled,5,1600.00,1250,12.00,1800.00
+waterproof hiking boots,Phrase match,Generic - Hiking Boots,Hiking Boots - Core,Enabled,7,500.00,400,8.00,1200.00
+hiking boots sale,Broad match,Generic - Hiking Boots,Hiking Boots - Sale,Enabled,3,300.00,250,0.00,0.00
+winter running jacket,Phrase match,Search - Winter Jackets (new),Winter Jackets,Enabled,6,250.00,210,0.00,0.00

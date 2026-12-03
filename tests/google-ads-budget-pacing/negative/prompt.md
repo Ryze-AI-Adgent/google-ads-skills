@@ -1,0 +1,1 @@
+Use google-ads-budget-pacing for our synthetic February 2026 spend. Our monthly target is USD 2,800 and covers campaign IDs 101 and 202. The account reports in UTC. The last confirmed closed day was 2026-02-02. February 3 is still in progress. Use the attached daily-spend.csv. Can you calculate our remaining monthly spend and daily pace? I do not want to connect an account.

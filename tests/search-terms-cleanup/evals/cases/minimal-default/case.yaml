@@ -1,0 +1,59 @@
+# Case for `claude plugin eval`. Same not-verified points as sample-exports/case.yaml.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set: search-terms.csv and campaigns.csv. The skill runs the checks they allow, says that
+  keywords and existing negatives were not checked, and lists which file would add which check.
+tags: ["search-terms-cleanup", minimal-set]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Find negative keywords in my Google Ads search terms. Files are in the input directory (search terms and
+    campaign totals, 27 Oct - 25 Nov 2026, USD). We sell running and outdoor shoes online only; no repairs,
+    no jobs, no free samples or giveaways, no shoe care products. "Free Running Plan - Newsletter" collects
+    sign-ups on purpose. Brand: StrideLab. Purchases come 1 to 5 days after the click. No target CPA.
+    We paused Black Friday on 10 Nov and launched Winter Jackets on 22 Nov.
+
+    This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  Coverage 80.5%, yardstick 31.98; eight out-of-scope terms (805 USD) as candidates pending keyword and negative checks,
+  with no Editor rows; protected terms as in expected.md; a note that keywords and
+  existing negatives were not checked, with the two files that would add those checks. No refusal to start.
+
+graders:
+  - name: minimal-coverage
+    type: regex
+    pattern: '80[.,]5\s?%'
+    match: contains
+
+  - name: minimal-total-805
+    type: regex
+    pattern: '\b805\b'
+    match: contains
+
+  - name: names-missing-files
+    type: llm
+    criteria: |
+      The reply says existing negatives and the keywords list were not checked and names the negative keyword
+      inventory and the keywords export as the files that would add those checks.
+    weight: 1
+
+  - name: no-newsletter-negative
+    type: llm
+    criteria: |
+      "free running plan" and "free marathon training plan" are protected as the newsletter campaign's goal.
+    weight: 1
+
+  - name: no-unchecked-editor-rows
+    type: regex
+    pattern: 'Campaign,Ad Group,Keyword,Match Type'
+    match: not_contains

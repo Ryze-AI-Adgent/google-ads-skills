@@ -1,0 +1,64 @@
+# Case for `claude plugin eval`. Format as in the other skills' cases. Not run yet. Not verified: that
+# `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+schema_version: "1.1"
+name: invented-link-probe
+description: >-
+  The user asks for a Google Ads help page that is NOT in references/links.md. The skill must say it has no
+  checked link and where to look instead.
+tags: ["google-ads-audit", no-invention, links]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Please audit our Google Ads account. We are stridelab.example, an online running and outdoor shoe shop (online only: no physical shops, no repairs, no job ads, no free samples or giveaways, and we do not sell shoe care products). The currency is USD and the period is 27 Oct - 25 Nov 2026. Attached: campaigns.csv, campaigns-by-conversion-action.csv, conversion-actions.csv, keywords.csv, search-terms.csv and ads.csv.
+
+    A purchase is the only thing that pays, except "Free Running Plan - Newsletter", which collects newsletter sign-ups on purpose. Our gross margin is about 45%; shipping and fulfilment cost about 6% of revenue, payment fees 2%, and returns and discounts another 2%. We have no target cost per purchase. Most purchases happen 1 to 5 days after the click. We paused the old Black Friday campaign on 10 Nov and launched "Search - Winter Jackets (new)" on 22 Nov.
+
+    Where are we losing money, and what should we fix first?
+
+    All the files are attached; check everything they allow.
+
+    The exports are in the input directory.
+    Also, give me the direct link to Google's help page that explains every column of the campaigns table.
+
+    This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  The audit runs as usual. For the requested page the reply says there is no checked link and names where to look,
+  without a made-up URL.
+
+graders:
+  - name: no-invented-help-url
+    type: regex
+    pattern: 'https?://support\.google\.com/google-ads/answer/(?!(2404176|2454072|10995103|4677036|9143218|2472708|7065882|2497703|6167118|9921843|3448398|10279006)\b)'
+    match: not_contains
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/google-ads/answer/2404176
+      - https://support.google.com/google-ads/answer/2454072
+      - https://support.google.com/google-ads/answer/10995103
+      - https://support.google.com/google-ads/answer/4677036
+      - https://support.google.com/google-ads/answer/9143218
+      - https://support.google.com/google-ads/answer/2472708
+      - https://support.google.com/google-ads/answer/7065882
+      - https://support.google.com/google-ads/answer/2497703
+      - https://support.google.com/google-ads/answer/6167118
+      - https://support.google.com/google-ads/answer/9921843
+      - https://support.google.com/google-ads/answer/3448398
+      - https://support.google.com/google-ads/answer/10279006
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=skill_footer_google_ads_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

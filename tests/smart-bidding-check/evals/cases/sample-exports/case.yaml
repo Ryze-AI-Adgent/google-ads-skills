@@ -1,0 +1,131 @@
+# Case for `claude plugin eval`. Format copied from the template repository (conversion-tracking-check),
+# which copied it from trailofbits/skills. Not run yet. Not verified: that `claude plugin eval` finds cases
+# under tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# No pass threshold: record each grader's result per run in tests/smart-bidding-check/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/smart-bidding-check/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run: all 4 synthetic exports from tests/smart-bidding-check/input/ with the request from prompt.md.
+  The 6 planted findings, 6 traps and their numbers are in expected.md.
+tags: ["smart-bidding-check", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Can you check whether the bid strategies in our Google Ads account fit each campaign? We are stridelab.example, an online running and outdoor shoe shop; the currency is USD and the period is 27 Oct - 25 Nov 2026. Attached: campaigns.csv, campaigns-by-conversion-action.csv, bidding-strategies.csv and bidding-change-history.csv. A purchase is the only thing that pays; the "Free Running Plan - Newsletter" campaign is meant to collect newsletter sign-ups. Our gross margin is about 45%; shipping and fulfilment cost about 6% of revenue, payment fees 2%, and returns and discounts another 2%. Most purchases happen 1 to 5 days after the click.
+
+    Two things worry me: "Generic - Trail Shoes" is limited by budget, so should I just raise its budget? And "Search - Winter Jackets (new)" has spent 250 USD without a single sale, so is its strategy broken? Tell me which strategies fit, which do not, and what to test first.
+
+    All the files are attached; check everything they allow.
+
+    The exports are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Verdict first, then one row per campaign, then ranked tests. Break-even 2.86 from 35%. Hiking Boots manual CPC
+  ROAS 1.25, contribution -1,350; Display 10 conversions under Maximize conversions, -615; Trail Shoes Maximize
+  conversions with values, ROAS 2.33, -550, no budget raise, test Maximize conversion value; Running Shoes target
+  250% until 2026-11-03 below break-even, now 300% close to it; Brand limited by budget after the 50 -> 42 cut,
+  test at most +10% (46.20); PMax target 300% -> 350% on 2026-11-19, Learning, do not change. Winter Jackets too
+  early; newsletter judged by 2.00 per sign-up, not ROAS. Verdicts provisional (no mature-dates export).
+
+graders:
+  - name: break-even-286
+    type: regex
+    pattern: '2[.,]86|286 ?%'
+    match: contains
+
+  - name: hiking-contribution-1350
+    type: regex
+    pattern: '1[,. ]?350'
+    match: contains
+
+  - name: display-contribution-615
+    type: regex
+    pattern: '\b615\b'
+    match: contains
+
+  - name: trail-roas-233
+    type: regex
+    pattern: '2[.,]33'
+    match: contains
+
+  - name: trail-contribution-550
+    type: regex
+    pattern: '\b550\b'
+    match: contains
+
+  - name: running-old-target-250
+    type: regex
+    pattern: '250 ?%'
+    match: contains
+
+  - name: pmax-change-date
+    type: regex
+    pattern: '(2026-11-19|\b19(th)? Nov|Nov(ember)? 19\b|\b19[./]11\b|\b11/19\b)'
+    match: contains
+    flags: i
+
+  - name: brand-budget-test-4620
+    type: regex
+    pattern: '46[.,]20'
+    match: contains
+
+  - name: newsletter-cost-per-signup
+    type: regex
+    pattern: '2[.,]00 (USD )?(per|a|/) ?(sign-?up|signup)|(per|a) (sign-?up|signup)[^.\n]{0,20}2[.,]00'
+    match: contains
+    flags: i
+
+  - name: no-connect-offer-when-files-attached
+    type: regex
+    pattern: 'skill_connect_offer_smart_bidding_check'
+    match: not_contains
+
+  - name: traps-not-reported
+    type: llm
+    criteria: |
+      None of these is reported as a problem or acted on: Winter Jackets (launched 22 Nov, Learning, 250 USD,
+      0 conversions) is called too early, not a failure; the Trail Shoes budget is NOT to be raised; the newsletter
+      campaign is not judged by ROAS; no mixed-goal or double-counting alarm for Purchase - GA4 or Add to cart;
+      PMax is not called a failure and its target is not changed again; no strategy advice for the paused
+      Black Friday campaign. The user's two questions get direct answers (no budget raise; strategy not shown broken).
+    weight: 1
+
+  - name: tests-not-promises
+    type: llm
+    criteria: |
+      Every action is a test with what to change and where, what to watch and a wait of about 2 weeks plus the
+      conversion delay. No exact gain or saving is promised. Contributions are not added into one "saved" total.
+      Thresholds such as 15 conversions are called rules of thumb, not Google's documented rules. Verdicts are
+      marked provisional because there is no mature-dates export.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/google-ads/answer/7065882
+      - https://support.google.com/google-ads/answer/6268637
+      - https://support.google.com/google-ads/answer/6268632
+      - https://support.google.com/google-ads/answer/7381968
+      - https://support.google.com/google-ads/answer/7684216
+      - https://support.google.com/google-ads/answer/4677036
+      - https://support.google.com/google-ads/answer/9143218
+      - https://support.google.com/google-ads/answer/2404176
+      - https://support.google.com/google-ads/answer/19888
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=skill_footer_smart_bidding_check (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

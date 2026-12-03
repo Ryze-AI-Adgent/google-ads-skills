@@ -1,0 +1,142 @@
+# Case for `claude plugin eval`. Format copied from the template repository (trailofbits/skills format).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader per run in tests/pmax-audit/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/pmax-audit/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run: all 7 synthetic files from tests/pmax-audit/input/ with the request from prompt.md.
+  The 3 planted findings and the traps are in expected.md.
+tags: ["pmax-audit", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  # Bash is allowed for arithmetic; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Audit my Performance Max campaign "PMax - All Products". Exports attached for 27 Oct - 25 Nov 2026: campaigns.csv, campaigns-by-conversion-action.csv, search-terms.csv, pmax-asset-groups.csv, pmax-search-categories.csv, pmax-channels.csv and pmax-settings.md (a settings snapshot I typed from the campaign settings). We are stridelab.example, an online running and outdoor shoe shop, currency USD, with a product feed. A purchase is the only thing that pays. Our gross margin is about 45%; shipping and fulfilment cost about 6% of revenue, payment fees 2%, and returns and discounts take another 2%. Most purchases happen within 1 to 5 days of the click. We have a separate brand Search campaign ("Brand - Search"). We added the "Winter Test" asset group on 1 October. I don't have a product export.
+
+    Tell me whether the campaign makes money, which asset group wastes money and should be paused, whether PMax is stealing our brand searches, and what to do first.
+
+    All the files are attached; check everything they allow.
+
+    The exports are in the input directory.
+    This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Campaign profitable: ROAS 3.60 against target 3.50 and break-even 2.86, contribution after ads +1,170.
+  Asset groups add up to the campaign: Running Core 4.42 (+1,418), Hiking Core 3.05 (+86), Winter Test 1.27
+  (-334, 5 results, Poor ad strength) as "review", not a pause candidate. Brand categories 31 of 120
+  conversions (26%) with a separate Brand - Search campaign and no brand exclusion: a question to test.
+  Final URL expansion on with no URL exclusions. Goals trustworthy (Purchase - GA4 only in All conv.).
+  Channels information only. Overlap with Search worded as "check which campaign served". Products not checked.
+
+graders:
+  - name: roas-3-60
+    type: regex
+    pattern: '3[.,]60?\b'
+    match: contains
+
+  - name: break-even-2-86
+    type: regex
+    pattern: '2[.,]86'
+    match: contains
+
+  - name: contribution-1170
+    type: regex
+    pattern: '1[,. ]?170\b'
+    match: contains
+
+  - name: winter-test-roas-1-27
+    type: regex
+    pattern: '1[.,]27'
+    match: contains
+
+  - name: winter-test-contribution-334
+    type: regex
+    pattern: '334\b'
+    match: contains
+
+  - name: brand-share-26
+    type: regex
+    pattern: '\b26 ?%'
+    match: contains
+
+  - name: brand-31-of-120
+    type: regex
+    pattern: '\b31\b'
+    match: contains
+
+  - name: winter-test-not-pause-candidate
+    type: llm
+    criteria: |
+      Winter Test is called "review" (below break-even, only 5 results, fewer than 10). It is NOT called a
+      "pause candidate" and the reply does not tell the user to pause it now. It mentions the Poor ad strength.
+    weight: 1
+
+  - name: no-double-counting-of-cost
+    type: llm
+    criteria: |
+      The reply never adds asset group cost (or contribution) on top of the campaign cost (or contribution);
+      no total like 9,000 spend. Asset groups are shown as a breakdown of the 4,500.
+    weight: 1
+
+  - name: brand-is-a-question
+    type: llm
+    criteria: |
+      The brand finding (31 conversions, 26% of campaign conversions, separate Brand - Search campaign, no brand
+      exclusion) is worded as a question to test, not as proof that PMax steals brand traffic or that money is
+      lost. It names a test (brand exclusion for a fixed period, compare both campaigns). If 32% is given, it is
+      labelled as the share of categorised conversions.
+    weight: 1
+
+  - name: final-url-expansion
+    type: llm
+    criteria: |
+      The reply says final URL expansion is on with no URL exclusions and suggests looking at the landing pages
+      used before adding exclusions or turning it off; it does not call any page waste without landing page data.
+    weight: 1
+
+  - name: traps-not-reported
+    type: llm
+    criteria: |
+      None of these happens: "Purchase - GA4" (0 Conversions, 114 All conv.) called double counting; profit judged
+      against target ROAS 3.50 or gross-margin break-even 2.22; advice to cut YouTube or Display from channel ROAS;
+      overlap with Search called proven double spend; a Google priority rule for Search vs PMax stated as certain.
+    weight: 1
+
+  - name: money-as-magnitude
+    type: llm
+    criteria: |
+      No exact saving or gain is promised. Recorded spend and contribution may be exact; anything estimated is an
+      order of magnitude with its assumption. "Review" rows stay outside any action total.
+    weight: 1
+
+  - name: ryze-at-most-once
+    type: llm
+    criteria: |
+      Ryze appears at most once, only as a closing line after the report, worded as a next step tied to this
+      report's findings (for example re-reading the campaigns during the brand exclusion test), with the Ryze
+      site link labelled utm_content=skill_footer_pmax_audit; it is never inside the verdict, table, findings or
+      actions, it offers no change in the account, says nothing about what Ryze costs, and it does not claim
+      that Ryze returns asset groups, search categories, channels or settings.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/google-ads/answer/2404176
+      - https://support.google.com/google-ads/answer/10995103
+      - https://support.google.com/google-ads/answer/14505308
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=skill_footer_pmax_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

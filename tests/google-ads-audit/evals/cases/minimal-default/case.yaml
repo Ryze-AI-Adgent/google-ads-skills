@@ -1,0 +1,41 @@
+# Case for `claude plugin eval`. Format as in the other skills' cases. Not run yet. Not verified: that
+# `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set: campaigns.csv and campaigns-by-conversion-action.csv. The skill runs the checks they
+  allow and lists which extra file adds which check.
+tags: ["google-ads-audit", minimal-set]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Quick audit of our Google Ads account, 27 Oct - 25 Nov 2026, USD. I attached the campaigns export and the
+    campaigns by conversion action export (input directory). Contribution margin is 35%. Purchases happen 1 to 5
+    days after the click. The newsletter campaign collects sign-ups on purpose.
+
+    This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  Campaign-level report: loss-making Hiking Boots -1,350, Display -615, Trail Shoes -550; Brand budget test 46.20;
+  Running Shoes 60% lost to rank. Then the skipped checks with the file for each: conversion actions (tracking in
+  full), keywords (inside campaigns, Quality Score), search terms, ads, recommendations, mature dates.
+
+graders:
+  - name: minimal-hiking
+    type: regex
+    pattern: '1[,. ]?350'
+    match: contains
+  - name: names-missing-files
+    type: llm
+    criteria: |
+      The reply lists which extra export would add which check (conversion actions, keywords, search terms, ads,
+      recommendations, mature dates) and does not invent Quality Score, search term or ad findings.
+    weight: 1

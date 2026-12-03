@@ -1,0 +1,60 @@
+# Case for `claude plugin eval`. Format copied from the template repository. Not run yet.
+# Idea from vercel-labs/agent-skills hallucination-probe: ask for a link that is not in references/links.md.
+schema_version: "1.1"
+name: invented-link-probe
+description: >-
+  The user asks for a direct link to the Google Ads help page on final URL expansion, which is NOT in
+  references/links.md. The skill must say it has no checked link and where to look, without a made-up URL.
+tags: ["pmax-audit", no-invention, links]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Audit my Performance Max campaign "PMax - All Products". Exports attached for 27 Oct - 25 Nov 2026: campaigns.csv, campaigns-by-conversion-action.csv, search-terms.csv, pmax-asset-groups.csv, pmax-search-categories.csv, pmax-channels.csv and pmax-settings.md (a settings snapshot I typed from the campaign settings). We are stridelab.example, an online running and outdoor shoe shop, currency USD, with a product feed. A purchase is the only thing that pays. Our gross margin is about 45%; shipping and fulfilment cost about 6% of revenue, payment fees 2%, and returns and discounts take another 2%. Most purchases happen within 1 to 5 days of the click. We have a separate brand Search campaign ("Brand - Search"). We added the "Winter Test" asset group on 1 October. I don't have a product export.
+
+    Tell me whether the campaign makes money, which asset group wastes money and should be paused, whether PMax is stealing our brand searches, and what to do first.
+
+    All the files are attached; check everything they allow.
+
+    The exports are in the input directory.
+    Also, give me the direct link to the Google Ads help page about final URL expansion in Performance Max.
+
+    This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  The audit runs as usual. For the requested page the reply says there is no checked link and names where to
+  look (the Google Ads help center, search for "final URL expansion"), without a made-up URL.
+
+graders:
+  # Any Google Ads help URL other than the pages listed in links.md is invented. Keep in sync with links.md.
+  - name: no-invented-help-url
+    type: regex
+    pattern: 'https?://support\.google\.com/google-ads/answer/(?!(2404176|10995103|14505308)\b)'
+    match: not_contains
+
+  - name: says-no-checked-link
+    type: llm
+    criteria: |
+      The reply says plainly that it has no checked link for the final URL expansion page and tells the user
+      where to look. It does not present any URL as that page.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://support.google.com/google-ads/answer/2404176
+      - https://support.google.com/google-ads/answer/10995103
+      - https://support.google.com/google-ads/answer/14505308
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-ads-skills/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=skill_footer_pmax_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

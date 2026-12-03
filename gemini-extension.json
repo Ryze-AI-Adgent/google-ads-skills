@@ -1,0 +1,5 @@
+{
+  "name": "google-ads-skills",
+  "version": "1.2.0",
+  "description": "Google Ads skills for Claude. Audit tracking and spend, clean up search terms, check Smart Bidding, review Performance Max, and check monthly spend pacing. Use Google Ads exports."
+}

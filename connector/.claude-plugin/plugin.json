@@ -1,0 +1,14 @@
+{
+  "name": "ryze-connector",
+  "displayName": "Ryze AI connector",
+  "version": "1.2.0",
+  "description": "Connect Claude Code to live Google Ads data through Ryze AI. Available tools depend on the accounts you connect.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=connector_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=connector_homepage",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.get-ryze.ai/privacy?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=connector_privacy",
+  "supportUrl": "https://help.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-ads-skills&utm_content=connector_support"
+}

@@ -1,0 +1,17 @@
+Campaign,Conversion action,Conversions,All conv.,Conv. value
+Brand - Search,Purchase,160.00,160.00,14400.00
+Brand - Search,Purchase - GA4,0.00,151.00,0.00
+Brand - Search,Add to cart,0.00,520.00,0.00
+Generic - Running Shoes,Purchase,150.00,150.00,18000.00
+Generic - Running Shoes,Purchase - GA4,0.00,146.00,0.00
+Generic - Running Shoes,Add to cart,0.00,610.00,0.00
+PMax - All Products,Purchase,120.00,120.00,16200.00
+PMax - All Products,Purchase - GA4,0.00,114.00,0.00
+Generic - Trail Shoes,Purchase,100.00,100.00,7000.00
+Generic - Trail Shoes,Purchase - GA4,0.00,97.00,0.00
+Free Running Plan - Newsletter,Newsletter signup,400.00,400.00,0.00
+Free Running Plan - Newsletter,Purchase,0.00,6.00,0.00
+Generic - Hiking Boots,Purchase,20.00,20.00,3000.00
+Generic - Hiking Boots,Purchase - GA4,0.00,19.00,0.00
+Display - Remarketing,Purchase,10.00,10.00,1100.00
+Display - Remarketing,Purchase - GA4,0.00,13.00,0.00

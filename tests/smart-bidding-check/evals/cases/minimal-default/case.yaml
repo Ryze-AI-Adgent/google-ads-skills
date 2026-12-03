@@ -1,0 +1,55 @@
+# Case for `claude plugin eval`. Format as in sample-exports/case.yaml. Not run yet.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set: campaigns.csv. The skill should run the checks this file allows, give the short report
+  and list which extra file would add which check.
+tags: ["smart-bidding-check", minimal-set]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Are my Google Ads bid strategies right? campaigns.csv is in the input directory, period 27 Oct - 25 Nov 2026,
+    USD. We sell shoes online; contribution margin after shipping, fees and returns is 35%. Purchases come 1 to 5
+    days after the click. "Search - Winter Jackets (new)" started on 22 Nov.
+
+    This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  Short report: break-even 2.86; Hiking Boots manual CPC ROAS 1.25 (-1,350); Display 10 conversions under
+  Maximize conversions (-615); Trail Shoes Maximize conversions ROAS 2.33 (-550), no budget raise; Winter Jackets
+  too early. Then not checked, with the file for each: bid strategy report (status, portfolio), change history
+  (target and budget changes), conversions by action (what each strategy bids on), mature-dates export.
+
+graders:
+  - name: minimal-break-even
+    type: regex
+    pattern: '2[.,]86|286 ?%'
+    match: contains
+
+  - name: minimal-trail-roas
+    type: regex
+    pattern: '2[.,]33'
+    match: contains
+
+  - name: names-skipped-checks-and-files
+    type: llm
+    criteria: |
+      The reply lists the checks it could not run and the file that would unlock each: at least the bid strategy
+      report (status and portfolio), change history, and conversions per campaign and action.
+    weight: 1
+
+  - name: no-invented-findings-for-missing-files
+    type: llm
+    criteria: |
+      The reply states no Learning status, no portfolio, no earlier 250% target and no PMax target change date,
+      because those are not in campaigns.csv. It does not claim the newsletter campaign bids on sign-ups as a
+      fact (no by-action file); it may say its value is 0 and ask what it optimises for.
+    weight: 1
