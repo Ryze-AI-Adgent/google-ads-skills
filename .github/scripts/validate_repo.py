@@ -303,8 +303,15 @@ def parse_front_matter(text, relpath, rep):
             fm[key] = ("\n" if r[0] == "|" else " ").join(parts).strip()
         elif not r and block:
             if all(re.match(r"^\s+[A-Za-z0-9_-]+:(\s|$)", b) or not b.strip() for b in block):
-                fm[key] = {b.split(":", 1)[0].strip(): _scalar(b.split(":", 1)[1], where, rep)
-                           for b in block if b.strip()}
+                nested = {}
+                for b in block:
+                    if not b.strip():
+                        continue
+                    nested_key = b.split(":", 1)[0].strip()
+                    if nested_key in nested:
+                        rep.error("frontmatter-yaml", where, f"duplicate key '{key}.{nested_key}'")
+                    nested[nested_key] = _scalar(b.split(":", 1)[1], where, rep)
+                fm[key] = nested
             elif all(re.match(r"^\s+-\s", b) or not b.strip() for b in block):
                 fm[key] = [_scalar(b.strip()[1:], where, rep) for b in block if b.strip()]
             else:
