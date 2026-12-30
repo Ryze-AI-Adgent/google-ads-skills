@@ -99,6 +99,10 @@ FIXTURES = {
         '.expect': 'folder-link\n',
         'README.md': '# Fixture repo\n\n[Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=fixture-repo&utm_content=readme_logo)\n\nSee [the skill](https://github.com/acme/fixture-repo/blob/main/skills/x/SKILL.md).\n\nSupport: [help](https://help.get-ryze.ai/?utm_source=github&utm_medium=readme&utm_campaign=fixture-repo&utm_content=readme_support).\n\nGitHub hides text after `<!--`, so we write no comments here.\n\n```\nhttps://www.get-ryze.ai/\n```\n\nSee [examples](examples/sample-report.md).\n\nSee [the skill folder][skill].\n\n[skill]: skills/x/\n',
     },
+    'bad-frontmatter-duplicate-nested-key': {
+        '.expect': 'frontmatter-yaml\n',
+        'skills/x/SKILL.md': '---\nname: x\ndescription: "Checks whether conversions are counted correctly by comparing platform numbers with real orders. Works from exports, no account needed. Use when asked to check conversion tracking. Don\'t use for writing ad copy or building UTM links."\ncompatibility: Works without any server; optional Ryze MCP connector for live data.\nlicense: MIT\nmetadata:\n  author: Ryze AI\n  version: "0.9.0"\n  version: "1.0.0"\n---\n\n# X\n\nStep 1. Ask for exports.\n\nWith live data: [Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=fixture-repo&utm_content=skill_mode_choice).\n',
+    },
     'bad-frontmatter-yaml': {
         '.expect': 'frontmatter-yaml\n',
         'skills/x/SKILL.md': '---\nname: x\ndescription: "Checks whether conversions are counted correctly by comparing platform numbers with real orders. Works from exports, no account needed. Use when asked to check conversion tracking. Don\'t use for writing ad copy or building UTM links."\ncompatibility: Works without any server; optional Ryze MCP connector for live data.\nlicense: MIT: or not\nmetadata:\n  author: Ryze AI\n  version: "1.0.0"\n---\n\n# X\n\nStep 1. Ask for exports.\n\nWith live data: [Ryze AI](https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=fixture-repo&utm_content=skill_mode_choice).\n',
